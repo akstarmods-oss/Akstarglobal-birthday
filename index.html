@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ଜନ୍ମଦିନର ହାର୍ଦ୍ଦିକ ଶୁଭେଚ୍ଛା ଗୁରୁଚରଣ ମହାନ୍ତ | AK STAR GLOBAL</title>
+  <meta name="description" content="ଗୁରୁଚରଣ ମହାନ୍ତଙ୍କ ୨୨ତମ ଜନ୍ମଦିନର ଏକ ସ୍ୱତନ୍ତ୍ର ଆନିମେଟେଡ୍ ୱେବସାଇଟ୍ - AK STAR GLOBAL" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Noto+Sans+Odia:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #06070d;
+      --bg-card: rgba(16, 20, 36, 0.68);
+      --gold: #ffd166;
+      --gold-deep: #f59e0b;
+      --cyan: #00f5d4;
+      --purple: #9b5de5;
+      --pink: #f15bb5;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-glow: rgba(255, 209, 102, 0.28);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Noto Sans Odia', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(155, 93, 229, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(0, 245, 212, 0.12), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.14), transparent 45%),
+        #06070d;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fullscreen Fireworks & Particle Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Intro Splash Overlay */
+    #introOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #11162b 0%, #05060b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #introOverlay.opened {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .intro-ring {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 0deg, var(--gold), var(--cyan), var(--pink), var(--purple), var(--gold));
+      animation: spinSlow 5s linear infinite;
+      margin-bottom: 24px;
+      box-shadow: 0 0 40px rgba(255, 209, 102, 0.35);
+    }
+
+    .intro-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #06070d;
+      animation: spinReverse 5s linear infinite;
+      display: block;
+    }
+
+    .intro-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .intro-title {
+      font-size: clamp(1.9rem, 5.5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.3;
+      background: linear-gradient(135deg, #fff 10%, var(--gold) 55%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      padding: 4px 0;
+    }
+
+    .intro-sub {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      max-width: 430px;
+      margin-bottom: 28px;
+    }
+
+    .btn-open-surprise {
+      position: relative;
+      padding: 15px 32px;
+      font-family: 'Noto Sans Odia', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #06070d;
+      background: linear-gradient(135deg, var(--gold), #ff9f1c);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(255, 209, 102, 0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: pulseBtn 2s infinite;
+    }
+
+    .btn-open-surprise:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 45px rgba(255, 209, 102, 0.8);
+    }
+
+    /* Floating Top Bar */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94%, 1140px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(10, 13, 26, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 0.74rem;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: blink 1.6s infinite;
+      flex-shrink: 0;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: 'Noto Sans Odia', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 209, 102, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Main Container */
+    main {
+      position: relative;
+      z-index: 5;
+      width: min(92%, 1140px);
+      margin: 0 auto;
+      padding-top: 96px;
+      padding-bottom: 60px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      min-height: calc(100vh - 130px);
+      padding: 20px 0 50px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(0, 245, 212, 0.1);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 5.2vw, 3.9rem);
+      font-weight: 900;
+      line-height: 1.28;
+      margin-bottom: 16px;
+    }
+
+    .hero-title .line-top {
+      display: block;
+      font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .hero-title .name-glow {
+      display: inline-block;
+      padding: 4px 0;
+      background: linear-gradient(90deg, #ffffff, var(--gold), var(--cyan), var(--pink), #ffffff);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 5s linear infinite;
+    }
+
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: clamp(0.98rem, 1.45vw, 1.12rem);
+      line-height: 1.85;
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .stat-num {
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      padding: 14px 26px;
+      border-radius: 999px;
+      border: none;
+      font-family: 'Noto Sans Odia', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: #06070d;
+      background: linear-gradient(135deg, var(--gold), #ff9f1c);
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(245, 158, 11, 0.55);
+    }
+
+    .btn-secondary {
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 245, 212, 0.4);
+      background: rgba(0, 245, 212, 0.08);
+      color: var(--cyan);
+      font-family: 'Noto Sans Odia', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 245, 212, 0.18);
+      transform: translateY(-3px);
+    }
+
+    /* Hero 3D Orbital Portrait */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbital-aura {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 209, 102, 0.35);
+      animation: spinSlow 18s linear infinite;
+    }
+
+    .orbital-aura::after {
+      content: '';
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 18px var(--cyan);
+    }
+
+    .hero-card-frame {
+      position: relative;
+      width: min(330px, 82vw);
+      aspect-ratio: 3 / 4;
+      border-radius: 28px;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--gold), var(--cyan), var(--pink));
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(155, 93, 229, 0.3);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    .hero-card-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 23px;
+      display: block;
+    }
+
+    .floating-tag {
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 14, 28, 0.94);
+      border: 1px solid var(--gold);
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Section Headings */
+    .section-block {
+      margin-top: 85px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-kicker {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.3;
+      padding: 4px 0;
+      background: linear-gradient(135deg, #fff 20%, var(--gold) 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Interactive 3D Birthday Cake Section */
+    .cake-stage {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 30px;
+      padding: 42px 24px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .cake-wrapper {
+      position: relative;
+      width: 220px;
+      height: 190px;
+      margin: 10px auto 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .candles-row {
+      display: flex;
+      gap: 28px;
+      margin-bottom: -4px;
+      z-index: 3;
+    }
+
+    .candle {
+      position: relative;
+      width: 14px;
+      height: 44px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 5px, var(--pink) 5px, var(--pink) 10px);
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .candle-num {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-weight: 900;
+      font-size: 1.45rem;
+      color: var(--gold);
+      text-shadow: 0 0 12px rgba(255, 209, 102, 0.8);
+    }
+
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 20px;
+      background: radial-gradient(circle at 50% 80%, #fff 10%, #ffd166 50%, #ff5400 95%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 18px #ff9f1c, 0 0 32px #ff5400;
+      animation: flicker 0.18s infinite alternate;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.blown {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1);
+    }
+
+    .cake-tier-top {
+      width: 135px;
+      height: 46px;
+      background: linear-gradient(135deg, #ff758f, #c9184a);
+      border-radius: 14px 14px 6px 6px;
+      position: relative;
+      z-index: 2;
+      box-shadow: inset 0 -6px 0 rgba(0,0,0,0.2);
+    }
+
+    .cake-tier-top::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background: #fff3b0;
+      border-radius: 14px 14px 10px 10px;
+    }
+
+    .cake-tier-bottom {
+      width: 195px;
+      height: 58px;
+      background: linear-gradient(135deg, #7209b7, #3a0ca3);
+      border-radius: 14px 14px 10px 10px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.55);
+    }
+
+    .cake-tier-bottom::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 15px;
+      background: var(--gold);
+      border-radius: 14px 14px 10px 10px;
+    }
+
+    .cake-plate {
+      width: 230px;
+      height: 12px;
+      background: linear-gradient(90deg, #94a3b8, #f8fafc, #94a3b8);
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .wish-reveal-box {
+      max-width: 640px;
+      margin: 22px auto 0;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: rgba(0, 245, 212, 0.08);
+      border: 1px solid rgba(0, 245, 212, 0.3);
+      color: #e2e8f0;
+      font-size: 1.02rem;
+      line-height: 1.85;
+      display: none;
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .wish-reveal-box.show {
+      display: block;
+    }
+
+    /* 7-Photo Spotlight & Masonry Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0d1122;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      aspect-ratio: 3 / 4;
+      cursor: pointer;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-8px) scale(1.015);
+      border-color: var(--gold);
+      box-shadow: 0 22px 45px rgba(255, 209, 102, 0.22);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.07);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6, 7, 13, 0.92) 0%, rgba(6, 7, 13, 0.2) 48%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+    }
+
+    .photo-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.2);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .photo-caption {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: #fff;
+    }
+
+    /* Brotherly Message Card */
+    .letter-card {
+      background: linear-gradient(145deg, rgba(19, 24, 44, 0.85), rgba(10, 12, 24, 0.9));
+      border: 1px solid rgba(255, 209, 102, 0.25);
+      border-radius: 28px;
+      padding: clamp(26px, 5vw, 48px);
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .letter-quote-icon {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 4rem;
+      line-height: 1;
+      color: rgba(255, 209, 102, 0.25);
+      position: absolute;
+      top: 18px;
+      right: 28px;
+    }
+
+    .letter-text {
+      font-size: clamp(1.02rem, 1.55vw, 1.15rem);
+      line-height: 2;
+      color: #e2e8f0;
+      margin-bottom: 24px;
+    }
+
+    .letter-sign {
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 1.08rem;
+    }
+
+    /* AK STAR GLOBAL Brand Credit & Custom Website Order Banner */
+    .agency-cta-card {
+      margin-top: 85px;
+      border-radius: 30px;
+      padding: clamp(28px, 5vw, 46px);
+      background:
+        radial-gradient(circle at top right, rgba(241, 91, 181, 0.22), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(0, 245, 212, 0.18), transparent 45%),
+        rgba(14, 18, 34, 0.9);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .agency-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .agency-title {
+      font-size: clamp(1.4rem, 3.2vw, 2.15rem);
+      font-weight: 900;
+      line-height: 1.35;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .agency-desc {
+      color: #cbd5e1;
+      max-width: 650px;
+      margin: 0 auto 26px;
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .agency-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-insta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff;
+      font-family: 'Noto Sans Odia', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(220, 39, 67, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-insta:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 38px rgba(220, 39, 67, 0.65);
+    }
+
+    .btn-web {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-family: 'Noto Sans Odia', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-web:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Fullscreen Lightbox Modal */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(4, 5, 10, 0.94);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    #lightbox.active {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    #lightbox img {
+      max-width: 92vw;
+      max-height: 76vh;
+      border-radius: 20px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+      object-fit: contain;
+    }
+
+    #lightboxCaption {
+      margin-top: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 1.08rem;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Keyframes */
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 250% 50%; }
+    }
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      to { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 10px;
+      }
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-cta-group {
+        justify-content: center;
+      }
+      .hero-visual {
+        order: -1;
+        margin-bottom: 14px;
+      }
+      .orbital-aura {
+        width: 275px;
+        height: 275px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Fireworks & Confetti Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Entry Surprise Curtain -->
+  <div id="introOverlay">
+    <div class="intro-ring">
+      <img src="1795883676021.jpg" alt="ଗୁରୁଚରଣ ମହାନ୍ତ" />
+    </div>
+    <div class="intro-tag">ଜନ୍ମ ୨୦୦୪ • ସ୍ୱତନ୍ତ୍ର ଜନ୍ମଦିନ ସଂସ୍କରଣ</div>
+    <h1 class="intro-title">ଗୁରୁଚରଣ ମହାନ୍ତ</h1>
+    <p class="intro-sub">ମୋ ପ୍ରିୟ ସାନ ଭାଇର ୨୨ତମ ଜନ୍ମଦିନ ଅବସରରେ ଏକ ସ୍ୱତନ୍ତ୍ର ଓ ଆକର୍ଷଣୀୟ ଉପହାର।</p>
+    <button class="btn-open-surprise" id="openSurpriseBtn">✨ ଜନ୍ମଦିନର ସରପ୍ରାଇଜ୍ ଖୋଲନ୍ତୁ ✨</button>
+  </div>
+
+  <!-- Floating Glass Header -->
+  <header class="top-bar">
+    <a href="#agency-credit" class="brand-pill">
+      <span class="brand-dot"></span>
+      <span>AK STAR GLOBAL</span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" id="fireworksBtn" title="ବାଣ ଫୁଟାନ୍ତୁ">🎆 ବାଣ</button>
+      <button class="icon-btn" id="musicToggleBtn" title="ସଙ୍ଗୀତ ଚାଲୁ/ବନ୍ଦ କରନ୍ତୁ">🔊 ସଙ୍ଗୀତ</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">🎂 ଜନ୍ମ ୨୦୦୪ • ୨୨ତମ ଜନ୍ମଦିନର ଶୁଭେଚ୍ଛା</div>
+        <h1 class="hero-title">
+          <span class="line-top">ଜନ୍ମଦିନର ଅନେକ ଅନେକ ଶୁଭେଚ୍ଛା</span>
+          <span class="name-glow">ଗୁରୁଚରଣ ମହାନ୍ତ</span>
+        </h1>
+        <p class="hero-desc">
+          ୨୦୦୪ ମସିହାରୁ ଆଜି ପର୍ଯ୍ୟନ୍ତ ପ୍ରତିଟି ମୁହୂର୍ତ୍ତ ଏକ ଅଭୁଲା କାହାଣୀ ହୋଇ ରହିଛି। ମୋ ପ୍ରିୟ ସାନ ଭାଇକୁ ଜନ୍ମଦିନର ହାର୍ଦ୍ଦିକ ଅଭିନନ୍ଦନ! ଜୀବନରେ ସବୁବେଳେ ଏମିତି ହସୁଥାଅ, ଆଗକୁ ବଢ଼ୁଥାଅ ଏବଂ ନିଜର ପ୍ରତ୍ୟେକ ସ୍ୱପ୍ନକୁ ସାକାର କର।
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-num">୨୦୦୪</div>
+            <div class="stat-label">ଜନ୍ମ ବର୍ଷ</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">୨୨</div>
+            <div class="stat-label">ବର୍ଷର ଯାତ୍ରା</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">ଭାଇଚାରା</div>
+          </div>
+        </div>
+
+        <div class="hero-cta-group">
+          <a href="#cake-section" class="btn-primary">🎂 କେକ୍ କାଟନ୍ତୁ</a>
+          <a href="#gallery-section" class="btn-secondary">📸 ସ୍ମୃତି ଗ୍ୟାଲେରୀ (୭)</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="orbital-aura"></div>
+        <div class="hero-card-frame" id="tiltCard">
+          <img src="1795883676021.jpg" alt="ଗୁରୁଚରଣ ମହାନ୍ତ" />
+          <div class="floating-tag">★ ଗୁରୁଚରଣ • ୨୨ତମ ଜନ୍ମଦିନ ★</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Cake Blowout Section -->
+    <section class="section-block reveal" id="cake-section">
+      <div class="section-head">
+        <div class="section-kicker">ଜନ୍ମଦିନ ଉତ୍ସବ</div>
+        <h2 class="section-title">ମନସ୍କାମନା କରନ୍ତୁ ଓ ମହମବତୀ ଲିଭାନ୍ତୁ</h2>
+      </div>
+
+      <div class="cake-stage">
+        <div class="cake-wrapper">
+          <div class="candles-row">
+            <div class="candle">
+              <span class="candle-num">୨</span>
+              <div class="flame" id="flame1"></div>
+            </div>
+            <div class="candle">
+              <span class="candle-num">୨</span>
+              <div class="flame" id="flame2"></div>
+            </div>
+          </div>
+          <div class="cake-tier-top"></div>
+          <div class="cake-tier-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <button class="btn-primary" id="blowCandlesBtn">🕯️ ୨୨ତମ ଜନ୍ମଦିନର ମହମବତୀ ଲିଭାନ୍ତୁ</button>
+
+        <div class="wish-reveal-box" id="wishRevealBox">
+          🎉 <strong>ଜନ୍ମଦିନର ଶୁଭକାମନା!</strong> ପ୍ରିୟ <strong>ଗୁରୁଚରଣ ମହାନ୍ତ</strong>, ତୁମକୁ ୨୨ତମ ଜନ୍ମଦିନର ଅନେକ ଅନେକ ଶୁଭେଚ୍ଛା ଓ ଅଭିନନ୍ଦନ! ମହାପ୍ରଭୁ ଶ୍ରୀଜଗନ୍ନାଥଙ୍କ କୃପାରୁ ତୁମ ଜୀବନ ସୁଖ, ଶାନ୍ତି, ଉତ୍ତମ ସ୍ୱାସ୍ଥ୍ୟ ଏବଂ ସଫଳତାରେ ଭରିଯାଉ। ତୁମ ବଡ଼ ଭାଇ ଭାବରେ ମୁଁ ସବୁବେଳେ ତୁମ ପାଇଁ ଗର୍ବିତ!
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-Photo Gallery Section -->
+    <section class="section-block reveal" id="gallery-section">
+      <div class="section-head">
+        <div class="section-kicker">ଷ୍ଟାଇଲ୍ ଏବଂ ସ୍ମୃତି</div>
+        <h2 class="section-title">ଅଭୁଲା ମୁହୂର୍ତ୍ତର ଗ୍ୟାଲେରୀ</h2>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="photo-card" data-index="0">
+          <img src="1795883676021.jpg" alt="ଗୁରୁଚରଣ ମହାନ୍ତ - ରକଷ୍ଟାର୍ ଅନ୍ଦାଜ" />
+          <div class="photo-overlay">
+            <span class="photo-badge">୦୧ • ଆଇକନିକ୍</span>
+            <div class="photo-caption">ରକଷ୍ଟାର୍ ଅନ୍ଦାଜ</div>
+          </div>
+        </div>
+
+        <div class="photo-card" data-index="1">
+          <img src="1795883656085.jpg" alt="ଗୁରୁଚରଣ ମହାନ୍ତ - ରାଇଡର୍ କିଙ୍ଗ୍" />
+          <div class="photo-overlay">
+            <span class="photo-badge">୦୨ • ରାଇଡର୍</span>
+            <div class="photo-caption">ରାଇଡର୍ କିଙ୍ଗ୍</div>
+          </div>
+        </div>
+
+        <div class="photo-card" data-index="2">
+          <img src="1795883618771.jpg" alt="ଗୁରୁଚରଣ ମହାନ୍ତ - ନିଆରା ଷ୍ଟାଇଲ୍" />
+          <div class="photo-overlay">
+            <span class="photo-badge">୦୩ • ସ୍ୱାଗ୍</span>
+            <div class="photo-caption">ନିଆରା ଷ୍ଟାଇଲ୍</div>
+          </div>
+        </div>
+
+        <div class="photo-card" data-index="3">
+          <img src="1795883720230.jpg" alt="ଗୁରୁଚରଣ ମହାନ୍ତ - କୁଲ୍ ଏବଂ କନଫିଡେଣ୍ଟ" />
+          <div class="photo-overlay">
+            <span class="photo-badge">୦୪ • ଚିଲ୍</span>
+            <div class="photo-caption">କୁଲ୍ ଏବଂ କନଫିଡେଣ୍ଟ</div>
+          </div>
+        </div>
+
+        <div class="photo-card" data-index="4">
+          <img src="1795883666133.jpg" alt="ଗୁରୁଚରଣ ମହାନ୍ତ - ସୁନେଲି ସନ୍ଧ୍ୟା" />
+          <div class="photo-overlay">
+            <span class="photo-badge">୦୫ • ଗୋଲ୍ଡେନ୍ ଆୱାର୍</span>
+            <div class="photo-caption">ସୁନେଲି ସନ୍ଧ୍ୟା</div>
+          </div>
+        </div>
+
+        <div class="photo-card" data-index="5">
+          <img src="1795883629241.jpg" alt="ଗୁରୁଚରଣ ମହାନ୍ତ - କ୍ଲାସିକ୍ ପୋଜ୍" />
+          <div class="photo-overlay">
+            <span class="photo-badge">୦୬ • କ୍ଲାସିକ୍</span>
+            <div class="photo-caption">ନିର୍ଭୀକ ବ୍ୟକ୍ତିତ୍ୱ</div>
+          </div>
+        </div>
+
+        <div class="photo-card" data-index="6">
+          <img src="1795883646285.jpg" alt="ଗୁରୁଚରଣ ମହାନ୍ତ - ପ୍ରକୃତି କୋଳରେ" />
+          <div class="photo-overlay">
+            <span class="photo-badge">୦୭ • ନ୍ୟାଚୁରାଲ୍</span>
+            <div class="photo-caption">ପ୍ରକୃତି କୋଳରେ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brotherly Heartfelt Message -->
+    <section class="section-block reveal">
+      <div class="section-head">
+        <div class="section-kicker">ତୁମ ବଡ଼ ଭାଇଙ୍କ ତରଫରୁ</div>
+        <h2 class="section-title">ତୁମ ପାଇଁ ଏକ ସ୍ୱତନ୍ତ୍ର ବାର୍ତ୍ତା</h2>
+      </div>
+
+      <div class="letter-card">
+        <div class="letter-quote-icon">”</div>
+        <p class="letter-text">
+          ପ୍ରିୟ <strong>ଗୁରୁଚରଣ</strong>,<br /><br />
+          ୨୦୦୪ ମସିହାରେ ଯେବେ ତୁମେ ଆମ ଜୀବନକୁ ଆସିଥିଲ, ସେବେଠାରୁ ଆଜି ୨୨ ବର୍ଷର ହେବା ପର୍ଯ୍ୟନ୍ତ ତୁମକୁ ବଡ଼ ହେବାର ଏବଂ ନିଜର ଏକ ସ୍ୱତନ୍ତ୍ର ପରିଚୟ ସୃଷ୍ଟି କରିବାର ଦେଖିବା ମୋ ପାଇଁ ସବୁଠାରୁ ବଡ଼ ଖୁସି। ଜୀବନରେ ଯେତେ ବି ବାଧାବିଘ୍ନ ଆସୁ ନା କାହିଁକି, ସବୁବେଳେ ମନେରଖିଥିବ ତୁମ ବଡ଼ ଭାଇ ସଦାସର୍ବଦା ତୁମ ସାଥିରେ ଛିଡ଼ା ହୋଇଛି। ଆଜିର ଏହି ପବିତ୍ର ଦିନରେ ଏତିକି ପ୍ରାର୍ଥନା ଯେ ତୁମର ପ୍ରତିଟି ପରିଶ୍ରମ ସଫଳ ହେଉ ଏବଂ ତୁମେ ଜୀବନରେ ବହୁତ ଉଚ୍ଚ ସ୍ଥାନରେ ପହଞ୍ଚ।
+        </p>
+        <div class="letter-sign">— ଜନ୍ମଦିନର ଅନେକ ଶୁଭେଚ୍ଛା, ମୋ ପ୍ରିୟ ସାନ ଭାଇ ❤️</div>
+      </div>
+    </section>
+
+    <!-- Brand Credit & Client Lead Generation Section -->
+    <section class="agency-cta-card reveal" id="agency-credit">
+      <div class="agency-pill">⚡ ଡିଜାଇନ୍ ଏବଂ ପ୍ରସ୍ତୁତି: AK STAR GLOBAL</div>
+      <h2 class="agency-title">ଆପଣଙ୍କ ପ୍ରିୟଜନଙ୍କ ପାଇଁ ଏଭଳି ସ୍ୱତନ୍ତ୍ର ଆନିମେଟେଡ୍ ୱେବସାଇଟ୍ ତିଆରି କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?</h2>
+      <p class="agency-desc">
+        ଜନ୍ମଦିନ (Birthday), ବିବାହ ବାର୍ଷିକୀ (Anniversary), ପ୍ରପୋଜାଲ୍ କିମ୍ବା ସ୍ୱତନ୍ତ୍ର ଉତ୍ସବ ପାଇଁ ନିଜ ପ୍ରିୟଜନଙ୍କୁ ଏଭଳି ପ୍ରିମିୟମ୍ ଫୁଲ୍-ଆନିମେସନ୍ ୱେବସାଇଟ୍ ଦେଇ ସରପ୍ରାଇଜ୍ ଦିଅନ୍ତୁ। କଷ୍ଟମ୍ ୱେବସାଇଟ୍ ଅର୍ଡର କରିବା ପାଇଁ Instagram ରେ ସିଧାସଳଖ ମେସେଜ୍ (DM) କରନ୍ତୁ!
+      </p>
+      <div class="agency-buttons">
+        <a href="https://instagram.com/akstarglobal" target="_blank" rel="noopener noreferrer" class="btn-insta">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>Instagram ରେ ଯୋଗାଯୋଗ କରନ୍ତୁ (@akstarglobal)</span>
+        </a>
+        <a href="https://akstarglobal.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-web">
+          🌐 AK STAR GLOBAL ଭିଜିଟ୍ କରନ୍ତୁ
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <strong>ଗୁରୁଚରଣ ମହାନ୍ତ</strong>ଙ୍କ ପାଇଁ ❤️ ସହ ପ୍ରସ୍ତୁତ • Powered by <a href="https://akstarglobal.vercel.app/" target="_blank" rel="noopener noreferrer">AK STAR GLOBAL</a>
+    </footer>
+  </main>
+
+  <!-- Fullscreen Lightbox Viewer -->
+  <div id="lightbox">
+    <img id="lightboxImg" src="" alt="ପୂର୍ଣ୍ଣ ଫଟୋ ଦୃଶ୍ୟ" />
+    <div id="lightboxCaption"></div>
+    <div class="lightbox-controls">
+      <button class="icon-btn" id="prevPhotoBtn">◀ ପୂର୍ବବର୍ତ୍ତୀ</button>
+      <button class="icon-btn" id="closeLightboxBtn">✕ ବନ୍ଦ କରନ୍ତୁ</button>
+      <button class="icon-btn" id="nextPhotoBtn">ପରବର୍ତ୍ତୀ ▶</button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================
+       1. FIREWORKS & CONFETTI PARTICLE ENGINE
+       ========================================= */
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const colors = ['#ffd166', '#00f5d4', '#f15bb5', '#9b5de5', '#ff9f1c', '#ffffff'];
+    let particles = [];
+
+    class Particle {
+      constructor(x, y, color, speedScale = 1) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = (Math.random() * 5.5 + 1.5) * speedScale;
+        this.vx = Math.cos(angle) * velocity;
+        this.vy = Math.sin(angle) * velocity;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.018 + 0.012;
+        this.size = Math.random() * 3.5 + 1.8;
+        this.gravity = 0.06;
+      }
+      update() {
+        this.vx *= 0.98;
+        this.vy = this.vy * 0.98 + this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.alpha, 0);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function spawnFirework(x, y, count = 48, scale = 1.1) {
+      for (let i = 0; i < count; i++) {
+        const c = colors[Math.floor(Math.random() * colors.length)];
+        particles.push(new Particle(x, y, c, scale));
+      }
+    }
+
+    function launchCelebrationSalvo() {
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          spawnFirework(
+            width * (0.18 + Math.random() * 0.64),
+            height * (0.18 + Math.random() * 0.42),
+            55,
+            1.25
+          );
+        }, i * 260);
+      }
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+        if (particles[i].alpha <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button') || e.target.closest('a')) return;
+      spawnFirework(e.clientX, e.clientY, 26, 0.85);
+    });
+
+    /* =========================================
+       2. SYNTHESIZED HAPPY BIRTHDAY MELODY
+       ========================================= */
+    let audioCtx = null;
+    let isPlayingMusic = false;
+    let melodyTimer = null;
+
+    const melodyNotes = [
+      [261.63, 0.32], [261.63, 0.32], [293.66, 0.62], [261.63, 0.62], [349.23, 0.62], [329.63, 1.1],
+      [261.63, 0.32], [261.63, 0.32], [293.66, 0.62], [261.63, 0.62], [392.00, 0.62], [349.23, 1.1],
+      [261.63, 0.32], [261.63, 0.32], [523.25, 0.62], [440.00, 0.62], [349.23, 0.62], [329.63, 0.62], [293.66, 1.1],
+      [466.16, 0.32], [466.16, 0.32], [440.00, 0.62], [349.23, 0.62], [392.00, 0.62], [349.23, 1.2]
+    ];
+
+    function playBirthdayMelody() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      isPlayingMusic = true;
+      document.getElementById('musicToggleBtn').textContent = '🔊 ଚାଲୁଅଛି';
+
+      let step = 0;
+      function nextNote() {
+        if (!isPlayingMusic) return;
+        const [freq, dur] = melodyNotes[step];
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur + 0.03);
+
+        step = (step + 1) % melodyNotes.length;
+        melodyTimer = setTimeout(nextNote, dur * 680);
+      }
+      nextNote();
+    }
+
+    function stopBirthdayMelody() {
+      isPlayingMusic = false;
+      clearTimeout(melodyTimer);
+      document.getElementById('musicToggleBtn').textContent = '🔇 ବନ୍ଦ ଅଛି';
+    }
+
+    document.getElementById('musicToggleBtn').addEventListener('click', () => {
+      if (isPlayingMusic) stopBirthdayMelody();
+      else playBirthdayMelody();
+    });
+
+    /* =========================================
+       3. INTRO OVERLAY & INTERACTIVE CONTROLS
+       ========================================= */
+    const introOverlay = document.getElementById('introOverlay');
+    document.getElementById('openSurpriseBtn').addEventListener('click', () => {
+      introOverlay.classList.add('opened');
+      launchCelebrationSalvo();
+      playBirthdayMelody();
+    });
+
+    document.getElementById('fireworksBtn').addEventListener('click', launchCelebrationSalvo);
+
+    const blowCandlesBtn = document.getElementById('blowCandlesBtn');
+    const flame1 = document.getElementById('flame1');
+    const flame2 = document.getElementById('flame2');
+    const wishRevealBox = document.getElementById('wishRevealBox');
+    let candlesBlown = false;
+
+    blowCandlesBtn.addEventListener('click', () => {
+      if (!candlesBlown) {
+        candlesBlown = true;
+        flame1.classList.add('blown');
+        flame2.classList.add('blown');
+        wishRevealBox.classList.add('show');
+        blowCandlesBtn.textContent = '🔥 ପୁଣି ମହମବତୀ ଜଳାନ୍ତୁ';
+        launchCelebrationSalvo();
+      } else {
+        candlesBlown = false;
+        flame1.classList.remove('blown');
+        flame2.classList.remove('blown');
+        blowCandlesBtn.textContent = '🕯️ ୨୨ତମ ଜନ୍ମଦିନର ମହମବତୀ ଲିଭାନ୍ତୁ';
+      }
+    });
+
+    /* =========================================
+       4. 3D HERO CARD TILT EFFECT
+       ========================================= */
+    const tiltCard = document.getElementById('tiltCard');
+    tiltCard.addEventListener('mousemove', (e) => {
+      const rect = tiltCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltCard.style.transform = `perspective(900px) rotateY(${x * 16}deg) rotateX(${-y * 16}deg) scale(1.02)`;
+    });
+    tiltCard.addEventListener('mouseleave', () => {
+      tiltCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) scale(1)';
+    });
+
+    /* =========================================
+       5. GALLERY LIGHTBOX & SCROLL REVEALS
+       ========================================= */
+    const photos = [
+      { src: '1795883676021.jpg', title: '୦୧ • ରକଷ୍ଟାର୍ ଅନ୍ଦାଜ' },
+      { src: '1795883656085.jpg', title: '୦୨ • ରାଇଡର୍ କିଙ୍ଗ୍' },
+      { src: '1795883618771.jpg', title: '୦୩ • ନିଆରା ଷ୍ଟାଇଲ୍' },
+      { src: '1795883720230.jpg', title: '୦୪ • କୁଲ୍ ଏବଂ କନଫିଡେଣ୍ଟ' },
+      { src: '1795883666133.jpg', title: '୦୫ • ସୁନେଲି ସନ୍ଧ୍ୟା' },
+      { src: '1795883629241.jpg', title: '୦୬ • ନିର୍ଭୀକ ବ୍ୟକ୍ତିତ୍ୱ' },
+      { src: '1795883646285.jpg', title: '୦୭ • ପ୍ରକୃତି କୋଳରେ' }
+    ];
+
+    let currentPhotoIdx = 0;
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function showLightbox(idx) {
+      currentPhotoIdx = (idx + photos.length) % photos.length;
+      lightboxImg.src = photos[currentPhotoIdx].src;
+      lightboxCaption.textContent = photos[currentPhotoIdx].title;
+      lightbox.classList.add('active');
+    }
+
+    document.querySelectorAll('.photo-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        showLightbox(Number(card.dataset.index));
+      });
+    });
+
+    document.getElementById('prevPhotoBtn').addEventListener('click', () => showLightbox(currentPhotoIdx - 1));
+    document.getElementById('nextPhotoBtn').addEventListener('click', () => showLightbox(currentPhotoIdx + 1));
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => lightbox.classList.remove('active'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('active');
+    });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Periodic ambient mini-firework
+    setInterval(() => {
+      if (introOverlay.classList.contains('opened') && !document.hidden) {
+        spawnFirework(
+          width * (0.15 + Math.random() * 0.7),
+          height * (0.15 + Math.random() * 0.45),
+          28,
+          0.9
+        );
+      }
+    }, 3800);
+  </script>
+</body>
+</html>
